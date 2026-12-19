@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "wheels",
+  "title": "Wheel Check",
+  "role": "Python developers updating dependencies in CI",
+  "saves": "Checking each release file against each Python and deployment target by hand",
+  "summary": "Compare two public PyPI releases. Find newly unsupported builds and inspect the files behind the change.",
+  "author": {
+    "name": "Wheel Check contributors"
+  },
+  "tier": 3,
+  "permissions": [
+    "runs_commands",
+    "network"
+  ],
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "requires": [
+    {
+      "interpreter": "python",
+      "min_version": "3.10"
+    }
+  ],
+  "tests": [
+    {
+      "kind": "transform",
+      "target": "wheels",
+      "name": "Declare local HTTP target. See check.json for the executable service cases.",
+      "input": "",
+      "expect": ""
+    }
+  ]
+}

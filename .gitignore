@@ -1,0 +1,6 @@
+.venv/
+*.boltpack
+*.pem
+*.py[cod]
+__pycache__/
+.env

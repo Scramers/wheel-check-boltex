@@ -1,0 +1,209 @@
+{
+  "script": "scripts/wheels__scan.py",
+  "interpreter": "python3",
+  "manifest_actions": 1,
+  "kit": "scripts/wheels__bolt_app_kit.py",
+  "cases": [
+    {
+      "name": "linux Release selection",
+      "os": "linux",
+      "args": [
+        "home",
+        "-",
+        "-",
+        "-"
+      ],
+      "expect": {
+        "text_present": [
+          "numpy",
+          "requests"
+        ]
+      }
+    },
+    {
+      "name": "linux Coverage comparison",
+      "os": "linux",
+      "args": [
+        "plan",
+        "sample",
+        "1.0",
+        "2.0"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "25 lost",
+          "2 added",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "linux Follow target",
+      "os": "linux",
+      "args": [
+        "detail",
+        "sample_1.0_2.0_win",
+        "-",
+        "-"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "All platforms",
+          "cp311-abi3-win_amd64.whl",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "linux Malformed version",
+      "os": "linux",
+      "args": [
+        "plan",
+        "sample",
+        "x",
+        "2.0"
+      ],
+      "expect": {
+        "text_present": [
+          "Check the comparison"
+        ]
+      }
+    },
+    {
+      "name": "macos Release selection",
+      "os": "macos",
+      "args": [
+        "home",
+        "-",
+        "-",
+        "-"
+      ],
+      "expect": {
+        "text_present": [
+          "numpy",
+          "requests"
+        ]
+      }
+    },
+    {
+      "name": "macos Coverage comparison",
+      "os": "macos",
+      "args": [
+        "plan",
+        "sample",
+        "1.0",
+        "2.0"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "25 lost",
+          "2 added",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "macos Follow target",
+      "os": "macos",
+      "args": [
+        "detail",
+        "sample_1.0_2.0_win",
+        "-",
+        "-"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "All platforms",
+          "cp311-abi3-win_amd64.whl",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "macos Malformed version",
+      "os": "macos",
+      "args": [
+        "plan",
+        "sample",
+        "x",
+        "2.0"
+      ],
+      "expect": {
+        "text_present": [
+          "Check the comparison"
+        ]
+      }
+    },
+    {
+      "name": "windows Release selection",
+      "os": "windows",
+      "args": [
+        "home",
+        "-",
+        "-",
+        "-"
+      ],
+      "expect": {
+        "text_present": [
+          "numpy",
+          "requests"
+        ]
+      }
+    },
+    {
+      "name": "windows Coverage comparison",
+      "os": "windows",
+      "args": [
+        "plan",
+        "sample",
+        "1.0",
+        "2.0"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "25 lost",
+          "2 added",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "windows Follow target",
+      "os": "windows",
+      "args": [
+        "detail",
+        "sample_1.0_2.0_win",
+        "-",
+        "-"
+      ],
+      "fixture": true,
+      "expect": {
+        "text_present": [
+          "All platforms",
+          "cp311-abi3-win_amd64.whl",
+          "Sample data"
+        ]
+      }
+    },
+    {
+      "name": "windows Malformed version",
+      "os": "windows",
+      "args": [
+        "plan",
+        "sample",
+        "x",
+        "2.0"
+      ],
+      "expect": {
+        "text_present": [
+          "Check the comparison"
+        ]
+      }
+    }
+  ]
+}

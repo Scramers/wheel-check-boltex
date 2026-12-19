@@ -1,0 +1,63 @@
+schema_version: 1
+runtime: http_local
+id: wheels
+chip: wheels
+title: "Wheel Check"
+icon: package
+description: "Compare PyPI releases across 42 deployment targets. See which builds lose or gain a compatible wheel."
+placeholder_examples: ["plan numpy 1.26.4 2.3.3", "plan pillow 10.2.0 12.0.0", "plan requests 2.32.3 2.32.5"]
+emits: Generic
+permissions:
+  local_ports: [18647]
+args:
+  - { name: view, from: "query.word(0)", default: home }
+  - { name: pkg, from: "query.word(1)", default: "-" }
+  - { name: old, from: "query.word(2)", default: "-" }
+  - { name: new, from: "query.word(3)", default: "-" }
+http:
+  port: 18647
+  host: 127.0.0.1
+  request:
+    method: GET
+    path: "/v1/wheels?view={{view}}&pkg={{pkg}}&old={{old}}&new={{new}}"
+  headers:
+    X-Wheel-Check: "boltex-v1"
+  parse: json
+  rows_path: rows
+  timeout_seconds: 18
+presentation:
+  widget: list
+  title_field: title
+  subtitle_field: subtitle
+  view_arg: view
+  right_widget:
+    kind: entity_preview
+    mode: selected_row
+    bind:
+      title: "{{row.title}}"
+      subtitle: "{{row.subtitle}}"
+      tiles_above:
+        title: "{{row.kpi_label}}"
+        value: "{{row.kpi_value}}"
+        unit: "{{row.kpi_unit}}"
+        max: "{{row.kpi_max}}"
+        subtitle: "{{row.kpi_note}}"
+      body: "{{row.body}}"
+  views:
+    home:
+      right_widget:
+        kind: markdown
+        mode: selected_row
+        bind:
+          title: "{{row.title}}"
+          body: "{{row.body}}"
+    plan: {}
+    detail:
+      right_widget:
+        kind: markdown
+        mode: selected_row
+        bind:
+          title: "{{row.title}}"
+          body: "{{row.body}}"
+actions:
+  - { id: copy, kind: composer, target: row, label: Copy, insert: "{{row.copy_text}}" }
